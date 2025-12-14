@@ -1,0 +1,36 @@
+{"level":"info","message":"Redis initialized (mock for development)","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:24.605Z"}
+{"level":"info","message":"Database initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:24.607Z"}
+{"level":"info","message":"Typesense initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:24.607Z"}
+{"level":"info","message":"MCP Integration initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:24.614Z"}
+{"level":"info","message":"🚀 Server running on port 3001","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:24.616Z"}
+{"level":"info","message":"📊 Environment: development","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:24.617Z"}
+{"level":"info","message":"🔗 API URL: http://localhost:3001/health","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:24.617Z"}
+{"level":"info","message":"Redis initialized (mock for development)","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:29.102Z"}
+{"level":"info","message":"Database initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:29.104Z"}
+{"level":"info","message":"Typesense initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:29.104Z"}
+{"level":"info","message":"MCP Integration initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:29.107Z"}
+{"level":"info","message":"Redis initialized (mock for development)","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:39.026Z"}
+{"level":"info","message":"Database initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:39.027Z"}
+{"level":"info","message":"Typesense initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:39.028Z"}
+{"level":"info","message":"MCP Integration initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:39.031Z"}
+{"level":"info","message":"🚀 Server running on port 3001","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:39.032Z"}
+{"level":"info","message":"📊 Environment: development","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:39.032Z"}
+{"level":"info","message":"🔗 API URL: http://localhost:3001/health","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:39.033Z"}
+{"level":"info","message":"::1 - - [11/Dec/2025:23:53:49 +0000] \"GET /health HTTP/1.1\" 200 105 \"-\" \"curl/8.7.1\"","service":"buyer-intent-api","timestamp":"2025-12-11T23:53:49.647Z"}
+{"level":"info","message":"::1 - - [11/Dec/2025:23:54:00 +0000] \"GET / HTTP/1.1\" 404 92 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36\"","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:00.197Z"}
+{"level":"info","message":"::1 - - [11/Dec/2025:23:54:00 +0000] \"GET /favicon.ico HTTP/1.1\" 404 103 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36\"","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:00.467Z"}
+{"level":"info","message":"Redis initialized (mock for development)","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:32.501Z"}
+{"level":"info","message":"Database initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:32.507Z"}
+{"level":"info","message":"Typesense initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:32.507Z"}
+{"level":"info","message":"MCP Integration initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:32.512Z"}
+{"level":"info","message":"::1 - - [11/Dec/2025:23:54:49 +0000] \"GET / HTTP/1.1\" 404 92 \"-\" \"curl/8.7.1\"","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:49.944Z"}
+{"level":"info","message":"Redis initialized (mock for development)","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:54.885Z"}
+{"level":"info","message":"Database initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:54.886Z"}
+{"level":"info","message":"Typesense initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:54.887Z"}
+{"level":"info","message":"MCP Integration initialized","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:54.890Z"}
+{"level":"info","message":"🚀 Server running on port 3001","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:54.891Z"}
+{"level":"info","message":"📊 Environment: development","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:54.891Z"}
+{"level":"info","message":"🔗 API URL: http://localhost:3001/health","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:54.891Z"}
+{"level":"info","message":"::1 - - [11/Dec/2025:23:54:58 +0000] \"GET / HTTP/1.1\" 200 273 \"-\" \"curl/8.7.1\"","service":"buyer-intent-api","timestamp":"2025-12-11T23:54:58.507Z"}
+{"level":"info","message":"::1 - - [11/Dec/2025:23:55:17 +0000] \"GET / HTTP/1.1\" 200 273 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36\"","service":"buyer-intent-api","timestamp":"2025-12-11T23:55:17.911Z"}
+{"level":"info","message":"::1 - - [11/Dec/2025:23:55:23 +0000] \"GET / HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36\"","service":"buyer-intent-api","timestamp":"2025-12-11T23:55:23.858Z"}

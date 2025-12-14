@@ -1,0 +1,121 @@
+{
+  "name": "G2 LinkedIn Lead Scraper",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 6 }]
+        }
+      },
+      "id": "cron-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://www.g2.com/categories/lead-generation",
+        "options": {
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (compatible; LeadBot/1.0)"
+          }
+        }
+      },
+      "id": "g2-fetch",
+      "name": "Fetch G2 Companies",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [460, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cheerio = require('cheerio');\nconst html = $input.item(0).json.data;\nconst $ = cheerio.load(html);\n\nconst companies = [];\n\n$('.product-listing').each((i, element) => {\n  const $el = $(element);\n  const company = {\n    name: $el.find('.product-listing__product-name').text().trim(),\n    description: $el.find('.product-listing__product-description').text().trim(),\n    category: $el.find('.product-listing__category').text().trim(),\n    rating: parseFloat($el.find('.stars').attr('data-rating') || '0'),\n    reviewCount: parseInt($el.find('.review-count').text().replace(/[^\\\\d]/g, '') || '0'),\n    website: $el.find('.product-listing__website').attr('href'),\n    source: 'g2',\n    scraped_at: new Date().toISOString()\n  };\n  \n  if (company.name && company.description) {\n    companies.push(company);\n  }\n});\n\nreturn companies.map(company => ({ json: company }));"
+      },
+      "id": "parse-g2-data",
+      "name": "Parse G2 Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.item(0).json;\n\nlet intentScore = 0;\n\nif (data.rating) {\n  intentScore += Math.min(20, data.rating * 4);\n}\n\nif (data.reviewCount) {\n  const reviewScore = Math.min(15, Math.log10(data.reviewCount + 1) * 3);\n  intentScore += reviewScore;\n}\n\nconst highIntentCategories = ['lead-generation', 'marketing-automation', 'crm'];\nif (highIntentCategories.some(cat => data.category?.toLowerCase().includes(cat))) {\n  intentScore += 20;\n}\n\nintentScore = Math.min(100, Math.round(intentScore));\n\nconst leadDocument = {\n  id: `g2_${data.name.toLowerCase().replace(/[^a-z0-9]/g, '_')}_${Date.now()}`,\n  type: 'B2B',\n  company_name: data.name,\n  description: data.description,\n  industry: data.category,\n  services_needed: [data.category],\n  intent_score: intentScore,\n  categories: [data.category],\n  source: 'g2_scraper',\n  created_at: Date.now(),\n  updated_at: Date.now(),\n  expires_at: Date.now() + (30 * 24 * 60 * 60 * 1000),\n  views: 0,\n  engagement_score: 0\n};\n\nreturn [{ json: leadDocument }];"
+      },
+      "id": "calculate-intent",
+      "name": "Calculate Intent Score", 
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 200]
+    },
+    {
+      "parameters": {
+        "url": "http://typesense:8108/collections/buyer_intent_leads/documents",
+        "options": {
+          "headers": {
+            "Content-Type": "application/json",
+            "X-TYPESENSE-API-KEY": "{{$env.TYPESENSE_API_KEY}}"
+          }
+        },
+        "method": "POST"
+      },
+      "id": "index-to-typesense",
+      "name": "Index to Typesense",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1120, 200]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch G2 Companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch G2 Companies": {
+      "main": [
+        [
+          {
+            "node": "Parse G2 Data", 
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse G2 Data": {
+      "main": [
+        [
+          {
+            "node": "Calculate Intent Score",
+            "type": "main", 
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Intent Score": {
+      "main": [
+        [
+          {
+            "node": "Index to Typesense",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "id": "g2-linkedin-scraper",
+  "tags": ["scraping", "lead-gen"]
+}

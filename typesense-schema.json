@@ -1,0 +1,297 @@
+{
+  "collections": [
+    {
+      "name": "buyer_intent_leads",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "facet": false,
+          "index": true
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "company_name",
+          "type": "string",
+          "facet": false,
+          "index": true
+        },
+        {
+          "name": "contact_name",
+          "type": "string",
+          "facet": false,
+          "index": true
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "facet": false,
+          "index": true,
+          "optional": true
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "facet": false,
+          "index": false,
+          "optional": true
+        },
+        {
+          "name": "website",
+          "type": "string",
+          "facet": false,
+          "index": false,
+          "optional": true
+        },
+        {
+          "name": "industry",
+          "type": "string",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "company_size",
+          "type": "string",
+          "facet": true,
+          "index": true,
+          "optional": true
+        },
+        {
+          "name": "location",
+          "type": "object",
+          "facet": false,
+          "index": false,
+          "optional": true
+        },
+        {
+          "name": "geo_location",
+          "type": "geopoint",
+          "facet": false,
+          "index": true,
+          "optional": true
+        },
+        {
+          "name": "budget_range",
+          "type": "string",
+          "facet": true,
+          "index": true,
+          "optional": true
+        },
+        {
+          "name": "urgency_level",
+          "type": "string",
+          "facet": true,
+          "index": true,
+          "optional": true
+        },
+        {
+          "name": "services_needed",
+          "type": "string[]",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "facet": false,
+          "index": true
+        },
+        {
+          "name": "intent_score",
+          "type": "int32",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "intent_signals",
+          "type": "object",
+          "facet": false,
+          "index": false,
+          "optional": true
+        },
+        {
+          "name": "embedding",
+          "type": "float[]",
+          "facet": false,
+          "index": true,
+          "num_dim": 384,
+          "optional": true
+        },
+        {
+          "name": "categories",
+          "type": "string[]",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "facet": false,
+          "index": false,
+          "optional": true
+        },
+        {
+          "name": "created_at",
+          "type": "int64",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "updated_at",
+          "type": "int64",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "expires_at",
+          "type": "int64",
+          "facet": true,
+          "index": true,
+          "optional": true
+        },
+        {
+          "name": "views",
+          "type": "int32",
+          "facet": false,
+          "index": true,
+          "default": 0
+        },
+        {
+          "name": "engagement_score",
+          "type": "float",
+          "facet": false,
+          "index": true,
+          "default": 0.0
+        },
+        {
+          "name": "conversion_signals",
+          "type": "object",
+          "facet": false,
+          "index": false,
+          "optional": true
+        }
+      ],
+      "default_sorting_field": "created_at",
+      "enable_nested_fields": true,
+      "metadata": {
+        "description": "Buyer intent leads with ML embeddings and scoring",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "provider_interactions",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "facet": false,
+          "index": true
+        },
+        {
+          "name": "provider_id",
+          "type": "string",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "lead_id",
+          "type": "string",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "timestamp",
+          "type": "int64",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "metadata",
+          "type": "object",
+          "facet": false,
+          "index": false,
+          "optional": true
+        }
+      ],
+      "default_sorting_field": "timestamp"
+    },
+    {
+      "name": "provider_preferences",
+      "fields": [
+        {
+          "name": "provider_id",
+          "type": "string",
+          "facet": false,
+          "index": true
+        },
+        {
+          "name": "industries",
+          "type": "string[]",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "budget_ranges",
+          "type": "string[]",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "geo_preferences",
+          "type": "object",
+          "facet": false,
+          "index": false
+        },
+        {
+          "name": "service_categories",
+          "type": "string[]",
+          "facet": true,
+          "index": true
+        },
+        {
+          "name": "min_intent_score",
+          "type": "int32",
+          "facet": false,
+          "index": true
+        },
+        {
+          "name": "embedding_profile",
+          "type": "float[]",
+          "facet": false,
+          "index": true,
+          "num_dim": 384,
+          "optional": true
+        },
+        {
+          "name": "updated_at",
+          "type": "int64",
+          "facet": true,
+          "index": true
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "leads",
+      "collection_names": ["buyer_intent_leads"]
+    }
+  ]
+}
